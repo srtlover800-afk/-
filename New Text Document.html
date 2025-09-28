@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>مفاجأة جميلة 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      font-family: "Cairo", sans-serif;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: white;
+      text-align: center;
+      text-shadow: 2px 2px 8px #ff007f;
+      animation: pulse 2s infinite;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 30px;
+      background: #ff007f;
+      color: white;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ff3399;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      color: #ff007f;
+      animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* المفاجأة */
+    .popup {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 80%;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      animation: zoomIn 0.5s;
+    }
+
+    .popup-content h2 {
+      color: #ff007f;
+      margin-bottom: 15px;
+    }
+
+    .popup-content button {
+      background: #ff007f;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>مفاجأة لك يا آدم 🎉</h1>
+  <button onclick="showPopup()">اضغط هنا 😏</button>
+
+  <!-- البوب أب -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h2>آدم ❤️</h2>
+      <p>انت شخص مميز جدًا 🎉</p>
+      <button onclick="closePopup()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    function showPopup() {
+      document.getElementById("popup").style.display = "flex";
+    }
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    // قلوب طائرة
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
